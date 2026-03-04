@@ -1582,9 +1582,9 @@ def remove_duplicate_rows(context: CFDContext) -> None:
                 if not remove_dups:
                     print_info_message(context, f"Removed {len(dups)} duplicate {plural[0]} from the {file} file")
                 save_first: set[tuple[str, ...]] = set()
-                for row in data:
+                for row in list(data):
                     if row in dups and not tuple(row) in save_first:
-                        del row
+                        data.remove(row)
                     elif row in dups:
                         save_first.add(tuple(row))
                 return data
